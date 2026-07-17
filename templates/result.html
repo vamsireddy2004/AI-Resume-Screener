@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Prediction Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h2>Resume Screening Result</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <h4>File Name</h4>
+
+            <p>{{ filename }}</p>
+
+            <hr>
+
+            <h4>Predicted Job Category</h4>
+
+            <div class="alert alert-primary">
+
+                <h3>{{ prediction }}</h3>
+
+            </div>
+            <h5>Prediction Confidence</h5>
+
+<div class="alert alert-success">
+    <h3>{{ confidence }}%</h3>
+</div>
+<hr>
+
+<h5>Detected Skills</h5>
+
+{% if skills %}
+
+    {% for category, skill_list in skills.items() %}
+
+        <div class="card mb-3">
+
+            <div class="card-header bg-primary text-white">
+
+                <strong>{{ category }}</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                {% for skill in skill_list %}
+
+                    <span class="badge bg-success me-2 mb-2 p-2">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="alert alert-warning">
+        No skills detected.
+    </div>
+
+{% endif %}
+            <hr>
+
+            <h4>Extracted Resume</h4>
+
+            <textarea
+                class="form-control"
+                rows="15">{{ resume_text }}</textarea>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
