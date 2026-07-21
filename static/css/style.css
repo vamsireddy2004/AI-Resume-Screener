@@ -227,3 +227,262 @@ transform:translateY(0);
 }
 
 }
+/* ===========================
+   Smooth Transition
+=========================== */
+
+body,
+.navbar,
+.card,
+.table,
+.table th,
+.table td,
+.form-control,
+.form-select,
+.btn,
+.dropdown-menu {
+
+    transition: all .3s ease;
+
+}
+
+/* ===========================
+   Dark Mode Background
+=========================== */
+
+body.dark-mode {
+
+    background: #121212;
+
+    color: #f8f9fa;
+
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+body.dark-mode .navbar {
+
+    background: #1c1c1c !important;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.5);
+
+}
+
+body.dark-mode .navbar a,
+body.dark-mode .navbar-brand,
+body.dark-mode .nav-link {
+
+    color: white !important;
+
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+body.dark-mode .card {
+
+    background: #1e1e1e;
+
+    color: white;
+
+    border: 1px solid #2c2c2c;
+
+}
+
+body.dark-mode .card-header {
+
+    background: transparent;
+
+    border-bottom: 1px solid #333;
+
+}
+
+/* ===========================
+   Statistics Cards
+=========================== */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+
+    color: white;
+
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+
+    color: #d8d8d8;
+
+}
+
+/* ===========================
+   Forms
+=========================== */
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+
+    background: #2b2b2b;
+
+    color: white;
+
+    border: 1px solid #555;
+
+}
+
+body.dark-mode .form-control::placeholder {
+
+    color: #bbb;
+
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+
+    background: #2b2b2b;
+
+    color: white;
+
+    border-color: #0d6efd;
+
+    box-shadow: none;
+
+}
+
+/* ===========================
+   Dark Mode Tables
+=========================== */
+
+body.dark-mode .table {
+
+    color: #ffffff !important;
+
+    background-color: transparent !important;
+
+}
+
+body.dark-mode .table thead th {
+
+    background-color: #0d6efd !important;
+
+    color: #ffffff !important;
+
+    border-color: #3d3d3d !important;
+
+}
+
+body.dark-mode .table tbody {
+
+    background-color: #1e1e1e !important;
+
+}
+
+body.dark-mode .table tbody tr {
+
+    background-color: #1e1e1e !important;
+
+}
+
+body.dark-mode .table tbody td {
+
+    background-color: #1e1e1e !important;
+
+    color: #ffffff !important;
+
+    border-color: #3d3d3d !important;
+
+}
+
+body.dark-mode .table-hover tbody tr:hover td {
+
+    background-color: #2b2b2b !important;
+
+}
+
+body.dark-mode .table-responsive {
+
+    background-color: #1e1e1e;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+body.dark-mode .btn-outline-secondary {
+
+    color: white;
+
+    border-color: #777;
+
+}
+
+body.dark-mode .btn-outline-secondary:hover {
+
+    background: white;
+
+    color: black;
+
+}
+
+/* ===========================
+   Text Colors
+=========================== */
+
+body.dark-mode .text-muted {
+
+    color: #bcbcbc !important;
+
+}
+
+/* ===========================
+   Glass Cards
+=========================== */
+
+body.dark-mode .glass {
+
+    background: rgba(35,35,35,.9);
+
+    backdrop-filter: blur(12px);
+
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+body.dark-mode ::-webkit-scrollbar {
+
+    width: 10px;
+
+    height: 10px;
+
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+
+    background: #1c1c1c;
+
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+
+    background: #555;
+
+    border-radius: 10px;
+
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+
+    background: #777;
+
+}

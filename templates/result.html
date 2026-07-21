@@ -20,6 +20,17 @@
             <h2>Resume Screening Result</h2>
 
         </div>
+        {% if message %}
+
+<div class="alert alert-warning">
+
+    <i class="bi bi-exclamation-triangle-fill"></i>
+
+    {{ message }}
+
+</div>
+
+{% endif %}
 
         <div class="card-body">
 

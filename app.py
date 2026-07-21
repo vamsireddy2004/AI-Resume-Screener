@@ -5,6 +5,25 @@ from services.matching_service import (
     compare_skills,
     rank_candidates
 )
+from services.candidate_service import (
+    save_candidate,
+    get_all_candidates,
+    get_all_candidate_details,
+    get_dashboard_stats,
+    delete_candidate,
+    get_candidate_by_id,
+    candidate_exists
+)
+from services.candidate_service import (
+    save_candidate,
+    get_all_candidates,
+    get_all_candidate_details,
+    get_dashboard_stats,
+    delete_candidate,
+    get_candidate_by_id,
+    get_category_distribution,
+    get_top_skills
+)
 import os
 from werkzeug.utils import secure_filename
 from database.db import get_connection
@@ -70,6 +89,19 @@ def upload_resume():
     experience = extract_experience(resume_text)
 
     predicted_category, confidence, skills = predict(resume_text)
+
+    if candidate_exists(email):
+
+        return render_template(
+            "result.html",
+            filename=file.filename,
+            prediction=predicted_category,
+            confidence=confidence,
+            skills=skills,
+            resume_text=resume_text,
+            message="Candidate already exists in the database."
+        )
+
     save_candidate(
     full_name,
     email,
@@ -119,13 +151,24 @@ def dashboard():
     candidates = get_all_candidates(search, category)
     stats = get_dashboard_stats()
 
+    category_labels, category_values = get_category_distribution()
+    skill_labels, skill_values = get_top_skills()
+    print(category_labels)
+    print(category_values)
+
+    print(skill_labels)
+    print(skill_values)
     return render_template(
-        "dashboard.html",
-        candidates=candidates,
-        stats=stats,
-        search=search,
-        category=category
-    )
+    "dashboard.html",
+    candidates=candidates,
+    stats=stats,
+    search=search,
+    category=category,
+    category_labels=category_labels,
+    category_values=category_values,
+    skill_labels=skill_labels,
+    skill_values=skill_values
+)
 @app.route("/delete/<int:candidate_id>")
 def delete(candidate_id):
 
@@ -198,6 +241,7 @@ def match_resume(candidate_id):
         missing_skills=missing_skills,
         skill_coverage=skill_coverage
     )
+
 @app.route("/rank-candidates", methods=["GET", "POST"])
 def rank_all_candidates():
 

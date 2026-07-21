@@ -50,7 +50,22 @@ def save_candidate(
 
     conn.commit()
     conn.close()
+def candidate_exists(email):
 
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM Candidates
+        WHERE Email = ?
+    """, (email,))
+
+    exists = cursor.fetchone()[0] > 0
+
+    conn.close()
+
+    return exists
 
 def get_all_candidates(search="", category="All"):
 
@@ -84,38 +99,61 @@ def get_dashboard_stats():
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT COUNT(*) FROM Candidates")
+    # Total Candidates
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM Candidates
+    """)
     total_candidates = cursor.fetchone()[0]
 
-    cursor.execute("""
-        SELECT COUNT(*)
-        FROM Candidates
-        WHERE PredictedCategory='Data Science'
-    """)
-    data_science = cursor.fetchone()[0]
-
-    cursor.execute("""
-        SELECT COUNT(*)
-        FROM Candidates
-        WHERE PredictedCategory='Web Designing'
-    """)
-    web_design = cursor.fetchone()[0]
-
+    # Average Confidence
     cursor.execute("""
         SELECT AVG(Confidence)
         FROM Candidates
     """)
     avg_confidence = cursor.fetchone()[0] or 0
 
+    # Highest Confidence
+    cursor.execute("""
+        SELECT MAX(Confidence)
+        FROM Candidates
+    """)
+    highest_confidence = cursor.fetchone()[0] or 0
+
+    # Top Category
+    cursor.execute("""
+        SELECT TOP 1
+            PredictedCategory,
+            COUNT(*) AS Total
+        FROM Candidates
+        GROUP BY PredictedCategory
+        ORDER BY COUNT(*) DESC
+    """)
+
+    result = cursor.fetchone()
+
+    if result:
+        top_category = result[0]
+        top_category_count = result[1]
+    else:
+        top_category = "N/A"
+        top_category_count = 0
+
     conn.close()
 
     return {
-        "total_candidates": total_candidates,
-        "data_science": data_science,
-        "web_design": web_design,
-        "avg_confidence": round(avg_confidence, 2)
-    }
 
+        "total_candidates": total_candidates,
+
+        "avg_confidence": round(avg_confidence, 2),
+
+        "highest_confidence": round(highest_confidence, 2),
+
+        "top_category": top_category,
+
+        "top_category_count": top_category_count
+
+    }
 
 def delete_candidate(candidate_id):
 
@@ -154,35 +192,114 @@ def get_all_candidate_details():
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("""
-        SELECT *
-        FROM Candidates
-    """)
+    cursor.execute("SELECT * FROM Candidates")
+
+    columns = [column[0] for column in cursor.description]
 
     rows = cursor.fetchall()
 
     candidates = []
 
     for row in rows:
-
-        candidates.append({
-
-            "CandidateID": row[0],
-            "FullName": row[1],
-            "Email": row[2],
-            "Phone": row[3],
-            "Education": row[4],
-            "Experience": row[5],
-            "PredictedCategory": row[6],
-            "Confidence": row[7],
-            "Skills": row[8],
-            "ResumeText": row[9],
-            "FileName": row[10],
-            "UploadDate": row[11],
-            "ResumePath": row[12]
-
-        })
+        candidates.append(dict(zip(columns, row)))
 
     conn.close()
 
     return candidates
+
+from collections import Counter
+
+def get_category_distribution():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT
+            PredictedCategory,
+            COUNT(*) AS Total
+        FROM Candidates
+        GROUP BY PredictedCategory
+        ORDER BY Total DESC
+    """)
+
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    labels = []
+    values = []
+
+    for row in rows:
+        labels.append(row[0])
+        values.append(row[1])
+
+    return labels, values
+
+
+def get_top_skills():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT Skills
+        FROM Candidates
+    """)
+
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    counter = Counter()
+
+    for row in rows:
+
+        if row[0]:
+
+            skills = [
+                skill.strip()
+                for skill in row[0].split(",")
+                if skill.strip()
+            ]
+
+            counter.update(skills)
+
+    top = counter.most_common(5)
+
+    labels = [item[0] for item in top]
+    values = [item[1] for item in top]
+
+    return labels, values
+
+def get_top_skills():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT Skills FROM Candidates")
+
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    counter = Counter()
+
+    for row in rows:
+
+        if row[0]:
+
+            skills = [
+                skill.strip()
+                for skill in row[0].split(",")
+                if skill.strip()
+            ]
+
+            counter.update(skills)
+
+    top = counter.most_common(5)
+
+    labels = [item[0] for item in top]
+    values = [item[1] for item in top]
+
+    return labels, values
