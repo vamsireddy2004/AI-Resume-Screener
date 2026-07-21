@@ -21,43 +21,54 @@
 
 ---
 
+
 ## 📸 Application Screenshots
 
 ### 🏠 Home Page
 
-![Home](screenshots/home.png)
+![Home Page](screenshots/01-home.png)
 
 ---
 
-### 📊 Dashboard
+### 📊 Dashboard Overview
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard Overview](screenshots/02-dashboard-overview.png)
 
 ---
 
-### 📈 Analytics
+### 📈 Dashboard Analytics
 
-![Analytics](screenshots/analytics.png)
+![Dashboard Analytics](screenshots/03-dashboard-analytics.png)
+
+---
+
+### 👥 Candidate List
+
+![Candidate List](screenshots/04-candidate-list.png)
 
 ---
 
 ### 👤 Candidate Details
 
-![Candidate Details](screenshots/candidate-details.png)
+![Candidate Details](screenshots/05-candidate-details.png)
 
 ---
 
 ### 🎯 Resume Matching
 
-![Resume Match](screenshots/resume-match.png)
+![Resume Matching](screenshots/06-resume-match.png)
+
+---
+
+### 🧠 Skill Gap Analysis
+
+![Skill Gap Analysis](screenshots/07-skill-gap-analysis.png)
 
 ---
 
 ### 🏆 Candidate Ranking
 
-![Ranking](screenshots/ranking.png)
-
----
+![Candidate Ranking](screenshots/08-ranking.png)---
 
 ## 🛠 Tech Stack
 
